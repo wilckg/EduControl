@@ -1,3 +1,17 @@
+> **Etapa 5:** veja [ETAPA5.md](ETAPA5.md) para exportação de chamadas e rodapé institucional.
+
+> **v1.0 — Etapa 2 (refatoração + relatórios)**: evolução da etapa 1. Inclui módulos separados de modelos, segurança, serialização e serviços; tela de **Relatórios** para Administração, Secretaria e Coordenação, com filtros, indicadores e exportação XLSX. Não inclui ainda importação em lote, acompanhamento de contatos, auditoria detalhada nem as logos oficiais. Veja [`REFACTOR_V1_STAGE2.md`](REFACTOR_V1_STAGE2.md) para atualização e cálculos.
+
+> **Histórico — Etapa 1 (refatoração estrutural)**: versão incremental baseada na v0.9. Organiza os módulos frontend/backend e ajusta as permissões iniciais da Coordenação. **Ainda não implementava** importação em lote, relatórios Excel, contatos, auditoria detalhada ou rodapé com logomarcas oficiais. Veja ARCHITECTURE.md.
+
+## Atualização v0.3 — perfis e interface
+
+- **Secretaria:** dashboard próprio com matrículas ativas, alunos cadastrados, turmas, transferências recentes, turmas sem professor e atalhos de operação.
+- **Permissões:** o menu apresenta apenas os módulos do perfil; backend mantém autorização obrigatória nas rotas.
+- **Professores em turmas:** endpoint restrito `/api/teachers` para selecionar responsáveis sem expor dados pessoais de outros usuários.
+- **Visual:** redesign com tipografia mais legível, cores sóbrias, foco em tabelas, ações e estados.
+- **Importante:** não foi possível concluir `npm install`/build integrado no ambiente de geração. Execute `docker compose up --build -d` e confira `docker compose logs -f frontend backend` para validar localmente. Não use `docker compose down -v` se deseja preservar dados.
+
 # EduControl — POC de Gestão Acadêmica
 
 Aplicação demonstrativa com **React + TypeScript (Vite)**, **Flask + SQLAlchemy** e **PostgreSQL**. Idioma: português brasileiro. Sem integração com serviços externos.
@@ -182,13 +196,6 @@ Este projeto é uma **POC local**, não um produto pronto para produção. Alter
 ### Atualização
 Substitua os arquivos pelo ZIP v0.2 e rode `docker compose up --build -d`. O modelo do banco não mudou nesta versão; não é necessário executar o seed novamente.
 
-## Atualização v0.3 — perfis e interface
-
-- **Secretaria:** dashboard próprio com matrículas ativas, alunos cadastrados, turmas, transferências recentes, turmas sem professor e atalhos de operação.
-- **Permissões:** o menu apresenta apenas os módulos do perfil; backend mantém autorização obrigatória nas rotas.
-- **Professores em turmas:** endpoint restrito `/api/teachers` para selecionar responsáveis sem expor dados pessoais de outros usuários.
-- **Visual:** redesign com tipografia mais legível, cores sóbrias, foco em tabelas, ações e estados.
-- **Importante:** não foi possível concluir `npm install`/build integrado no ambiente de geração. Execute `docker compose up --build -d` e confira `docker compose logs -f frontend backend` para validar localmente. Não use `docker compose down -v` se deseja preservar dados.
 
 ## Novidades v0.4
 - Dashboard do professor: turmas vinculadas e acesso rápido à chamada (sem alertas de frequência).
@@ -244,11 +251,6 @@ Nova rota: `GET /api/students/{id}/academic-profile`. A API limita o professor a
 
 Sem alterações de esquema do banco: para atualizar, preserve seus volumes Docker e execute `docker compose down` e `docker compose up --build -d`.
 
-## Histórico — Etapa 1 (refatoração estrutural): 
-Versão incremental baseada na v0.9. Organiza os módulos frontend/backend e ajusta as permissões iniciais da Coordenação. **Ainda não implementava** importação em lote, relatórios Excel, contatos, auditoria detalhada ou rodapé com logomarcas oficiais. Veja ARCHITECTURE.md.
-
-## v1.0 — Etapa 2 (refatoração + relatórios): 
-Evolução da etapa 1. Inclui módulos separados de modelos, segurança, serialização e serviços; tela de **Relatórios** para Administração, Secretaria e Coordenação, com filtros, indicadores e exportação XLSX. Não inclui ainda importação em lote, acompanhamento de contatos, auditoria detalhada nem as logos oficiais. Veja [`REFACTOR_V1_STAGE2.md`](REFACTOR_V1_STAGE2.md) para atualização e cálculos.
 
 ## v1.0 — Etapa 3 (importação em lote)
 
@@ -269,6 +271,3 @@ A migração baseline preserva os cadastros existentes. Faça backup do PostgreS
 Consulte [ETAPA4.md](ETAPA4.md) para os contatos com alunos, consulta de auditoria, importação em etapas e atualização do esquema do banco.
 
 Ao migrar da Etapa 3, execute `docker compose exec backend alembic upgrade head` **após** atualizar as imagens. Preserve os volumes de dados e fotografias.
-
-## Etapa 5: 
-Veja [ETAPA5.md](ETAPA5.md) para exportação de chamadas e rodapé institucional.

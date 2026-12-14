@@ -7,8 +7,12 @@ def attendance_stats(e):
     records = db.session.query(Attendance,Lesson).join(Lesson,Attendance.lesson_id==Lesson.id).filter(Attendance.enrollment_id==e.id).all()
     present = sum(l.hours for a,l in records if a.status=='P')
     absent = sum(l.hours for a,l in records if a.status in ('F','J'))
+    return frequency_stats(e.clazz.course, present, absent)
+
+
+def frequency_stats(course, present, absent):
     recorded = present+absent
-    course = e.clazz.course
+
     rate = round(100*present/recorded,1) if recorded else 100.0
     allowed = course.hours*(100-course.min_attendance)/100
     remaining = max(0,round(allowed-absent,1))

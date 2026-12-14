@@ -1,0 +1,10 @@
+.directory-panel {border:1px solid #d3e1ee;border-radius:14px;padding:16px;margin:12px 0;background:#fff}
+.directory-panel summary {font-weight:650;color:#204977;cursor:pointer}
+.directory-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin:16px 0}
+.directory-grid fieldset {border:1px solid #dce5ed;border-radius:10px;min-width:0;padding:14px;display:flex;flex-direction:column;gap:9px}
+.directory-grid legend {color:#164674;padding:0 6px;font-weight:600}
+.directory-grid .field {margin:0}
+.directory-grid input[readonly] {background:#f4f7fa}
+.directory-consent {display:flex;gap:8px;align-items:center;font-size:14px}
+.directory-consent input[type=checkbox] {width:16px;height:16px}
+.directory-panel .intro {margin:12px 0}

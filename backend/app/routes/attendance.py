@@ -1,5 +1,6 @@
 """Rotas de attendance do EduControl."""
 from ..core import *
+from ..services.attendance_validation import validate_attendance_updates
 
 @app.get('/api/enrollments')
 @require()
@@ -46,23 +47,22 @@ def save_attendance(lesson_id):
     l=db.session.get(Lesson,lesson_id)
     if not l:abort(404)
     accessible_class(l.class_id)
-    d=request.get_json(silent=True) or {};items=d.get('records')
-    if not isinstance(items,list):abort(400,description='records deve ser lista')
+    d=request.get_json(silent=True) or {}
     allowed={a.enrollment_id:a for a in Attendance.query.filter_by(lesson_id=lesson_id)}
-    for item in items:
-        eid=parse_id(item,'enrollment_id');status=item.get('status')
-        if eid not in allowed or status not in ('P','F','J'):abort(400,description='Registro ou status inválido')
-        allowed[eid].status=status
+    updates=validate_attendance_updates(d.get('records'),set(allowed))
+    for enrollment_id,status in updates.items():
+        allowed[enrollment_id].status=status
     audit('attendance.update',str(lesson_id));db.session.commit();return jsonify(ok=True)
 
 @app.get('/api/alerts')
 @require('admin','coordenador','secretaria')
 def alerts():
-    q=Enrollment.query.filter_by(status='active')
+    from ..services.academic_monitoring import active_frequencies, latest_contacts
+    contacts = latest_contacts()
     result=[]
-    for e in q.all():
-        s=attendance_stats(e)
-        if s['severity']!='ok':result.append(dict(enrollment_id=e.id,student=student_json(e.student),class_name=e.clazz.name,**s))
+    for e, s in active_frequencies():
+        if s['recorded_hours'] and s['severity']!='ok':
+            result.append(dict(enrollment_id=e.id,student=student_json(e.student),class_name=e.clazz.name,**s,**contacts.get(e.student_id, {})))
     return jsonify(sorted(result,key=lambda x:({'exceeded':0,'critical':1,'warning':2}.get(x['severity'],3),x['remaining_absent_hours'])))
 
 @app.get('/api/enrollments/<int:eid>/frequency')

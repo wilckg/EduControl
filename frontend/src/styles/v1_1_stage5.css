@@ -1,0 +1,26 @@
+/* EduControl v1.1 / etapa 5 — fluxo de chamadas do professor */
+.attendance-history-panel{margin-bottom:20px}
+.attendance-history-heading,.attendance-history-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.attendance-history-heading h3,.attendance-history-section-title h4{display:flex;align-items:center;gap:8px;margin:0;color:#173e76}
+.attendance-history-heading p{margin:6px 0 15px;font-size:13px;color:#657891}
+.attendance-class-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 9px}
+.attendance-class-kpis>div{padding:15px;border:1px solid #dfe8f5;border-radius:11px;background:#f5f8fe;display:flex;flex-direction:column;gap:5px}
+.attendance-class-kpis small{font-size:12px;color:#667c96}
+.attendance-class-kpis strong{font-size:21px;color:#16468c}
+.attendance-history-explanation{font-size:11px;color:#6f829b;line-height:1.5;margin:10px 0 18px}
+.attendance-history-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.attendance-history-block{border:1px solid #e3eaf4;border-radius:13px;padding:16px;min-width:0}
+.attendance-history-section-title{margin-bottom:16px}
+.attendance-history-section-title h4{font-size:14px}
+.attendance-history-section-title>span{font-size:12px;color:#7790aa}
+.attendance-history-item,.attendance-history-student{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #e8edf5}
+.attendance-history-item>div,.attendance-history-student>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.attendance-history-item b,.attendance-history-student b{color:#203f69;font-size:13px}
+.attendance-history-item span{font-size:12px;color:#4a627f;overflow-wrap:anywhere}
+.attendance-history-item small,.attendance-history-student small{font-size:11px;color:#7689a0}
+.attendance-history-item .outline-btn,.attendance-history-student .outline-btn{flex-shrink:0}
+.attendance-history-more{border:0;background:#edf4ff;color:#225ca6;border-radius:7px;font-size:12px;font-weight:700;padding:10px 13px;width:100%;margin-top:10px}
+.attendance-row{grid-template-columns:minmax(180px,1fr) 185px 130px 110px 150px}
+@media(max-width:1250px){.attendance-history-columns{grid-template-columns:1fr}.attendance-class-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.attendance-row{grid-template-columns:1fr 1fr}.attendance-row .student-short{grid-column:1/-1}.attendance-row .outline-btn{grid-column:auto}}
+@media(max-width:540px){.attendance-class-kpis{grid-template-columns:1fr 1fr}.attendance-history-item,.attendance-history-student{align-items:flex-start;flex-direction:column}.attendance-history-item .outline-btn,.attendance-history-student .outline-btn{align-self:flex-start}.attendance-row{grid-template-columns:1fr}.attendance-row .outline-btn{grid-column:1/-1}}

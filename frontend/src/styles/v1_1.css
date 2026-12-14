@@ -1,0 +1,14 @@
+/* v1.1: ajustes locais isolados; estilos legados preservados. */
+.ec-pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:14px 0 22px;color:#526a83;font-size:12px}
+.ec-pagination-controls{display:flex;align-items:center;gap:7px}
+.ec-pagination-controls button{min-width:30px;min-height:30px;border:1px solid #d6e2f0;border-radius:7px;background:#fff;color:#215a9c;font-weight:700}
+.ec-pagination-controls button:disabled{opacity:.4;cursor:default}
+.ec-pagination-controls span{margin:0 5px;color:#405673;font-weight:600}
+.ec-pagination-size{display:flex;align-items:center;gap:7px}
+.ec-pagination-size select{padding:6px 7px;border:1px solid #d6e2f0;background:#fff;border-radius:7px;color:#28496c}
+.ec-data-table .table-wrap{margin-bottom:0}
+.ec-fatal-error{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:32px;background:#f5f8fd;color:#17345a}
+.ec-fatal-error p{max-width:520px;color:#667d95;line-height:1.6}
+.record-module .record-filters{align-items:end}
+.record-module .record-heading h2{line-height:1.25}
+@media(max-width:700px){.ec-pagination{align-items:flex-start}.ec-pagination-controls{flex-wrap:wrap}}

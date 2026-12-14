@@ -29,7 +29,7 @@ export function StudentIdentity({student}:{student:Obj}){
 }
 
 export const roles:Record<string,string>={admin:'Administrador',coordenador:'Coordenação',professor:'Professor',secretaria:'Secretaria'};
-export const menu=[['dashboard','Dashboard',LayoutDashboard],['courses','Cursos',BookOpen],['classes','Turmas',GraduationCap],['students','Alunos',UsersRound],['attendance','Chamadas',ClipboardCheck],['carometro','Carômetro',Contact],['occurrences','Ocorrências',MessageSquareWarning],['transfers','Transferências',ArrowLeftRight],['alerts','Alertas',BellRing],['reports','Relatórios',FileSpreadsheet],['users','Usuários',UserCog],['audit','Auditoria',History]] as const;
+export const menu=[['dashboard','Dashboard',LayoutDashboard],['courses','Cursos',BookOpen],['classes','Turmas',GraduationCap],['students','Alunos',UsersRound],['attendance','Chamadas',ClipboardCheck],['carometro','Carômetro',Contact],['occurrences','Ocorrências',MessageSquareWarning],['transfers','Transferências',ArrowLeftRight],['alerts','Alertas',BellRing],['monitoring','Acompanhamento',CalendarDays],['reports','Relatórios',FileSpreadsheet],['users','Usuários',UserCog],['audit','Auditoria',History]] as const;
 export const can=(role:string,allowed:string[])=>allowed.includes(role);
 // Definição central de visibilidade: a API ainda faz a autorização de verdade.
 export const pageRoles:Record<string,string[]>={
@@ -41,6 +41,7 @@ export const pageRoles:Record<string,string[]>={
  carometro:['admin','coordenador','professor'],
  occurrences:['admin','coordenador','professor'],
  transfers:['admin','coordenador','secretaria'],
+ monitoring:['admin','coordenador','secretaria'],
  alerts:['admin','coordenador','secretaria'],
  reports:['admin','coordenador','secretaria'],
  users:['admin'],

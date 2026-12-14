@@ -1,0 +1,34 @@
+/* Etapa 4 — chamadas: status explícito e acessível, sem alterar os códigos P/F/J. */
+.attendance-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.attendance-panel-head h3{margin-bottom:0}
+.attendance-panel-subtitle{margin:12px 0 18px;color:#60758c;font-size:13px;line-height:1.55}
+.attendance-head,.attendance-row{grid-template-columns:minmax(200px,1fr) minmax(230px,270px) minmax(145px,165px) minmax(115px,145px)}
+.attendance-head{gap:12px}
+.attendance-row{gap:12px}
+.attendance-toggle{width:100%;border:1px solid #cbd6e5;border-radius:999px;display:inline-flex;align-items:center;justify-content:space-between;gap:9px;background:#f5f7fb;padding:6px 9px;min-height:43px;transition:border-color .14s,background .14s}
+.attendance-toggle.is-present{background:#eef8f3;border-color:#a7d8c2}
+.attendance-toggle.is-absent{background:#fff4e8;border-color:#ebc795}
+.attendance-toggle:focus-visible{outline:3px solid #2e72d6;outline-offset:2px}
+.attendance-toggle:disabled{cursor:not-allowed;opacity:.62}
+.attendance-toggle-label{font-size:12px;font-weight:700;line-height:1;white-space:nowrap;color:#75849a}
+.is-present .attendance-toggle-label-present{color:#187249}
+.is-absent .attendance-toggle-label-absent{color:#a34d16}
+.attendance-toggle-track{width:52px;height:27px;flex:0 0 52px;border-radius:999px;position:relative;background:#27815d;border:1px solid #1d7250;transition:background .15s}
+.is-absent .attendance-toggle-track{background:#d47b29;border-color:#b56620}
+.attendance-toggle-thumb{position:absolute;top:3px;left:3px;width:19px;height:19px;background:#fff;border-radius:50%;box-shadow:0 1px 4px #132f4533;transition:transform .15s}
+.is-absent .attendance-toggle-thumb{transform:translateX(25px)}
+.attendance-justification{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:650;color:#56687f;cursor:pointer;min-height:41px}
+.attendance-justification input{width:18px;height:18px;accent-color:#2876bc;cursor:pointer}
+.attendance-justification.is-disabled{opacity:.50;cursor:not-allowed}
+.attendance-justification input:disabled{cursor:not-allowed}
+.attendance-justification.is-justified{color:#245e96}
+.attendance-empty{padding:20px;border-radius:10px;background:#f5f8fc;color:#566b83;font-size:13px;text-align:center}
+.attendance-status-message{font-size:12px;color:#66798f}
+.attendance-toolbar-summary{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.attendance-stat{padding:6px 10px;border-radius:8px;background:#f1f5fa;color:#314f6f;font-weight:650;font-size:12px}
+.attendance-stat.present{background:#eaf6ee;color:#236747}
+.attendance-stat.absent{background:#fff0e7;color:#8a491d}
+.attendance-save-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.attendance-save-bar .save{margin-top:0}
+@media(max-width:1020px){.attendance-head{display:none}.attendance-row{grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:12px}.attendance-row .student-short{grid-column:1 / -1}.attendance-row .outline-btn{grid-column:auto}.attendance-toggle{max-width:270px}}
+@media(max-width:580px){.attendance-row{grid-template-columns:1fr}.attendance-row .student-short{grid-column:1}.attendance-row .outline-btn{grid-column:1}.attendance-justification{margin-left:4px}.attendance-toggle{max-width:290px}.attendance-save-bar .primary{width:100%}}

@@ -80,6 +80,23 @@ class Transfer(db.Model):
     reason = db.Column(db.String(500), nullable=False)
     transferred_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
+class ContactDirectory(db.Model):
+    student_id = db.Column(db.Integer, db.ForeignKey("student.id", ondelete="CASCADE"), primary_key=True)
+    version = db.Column(db.Integer, nullable=False)
+    preferred = db.Column(db.String(10), nullable=False)
+    guardian_name = db.Column(db.String(150))
+    relationship = db.Column(db.String(60))
+    guardian_email = db.Column(db.String(150))
+    approved_student_email = db.Column(db.String(150))
+    guardian_email_allowed = db.Column(db.Boolean, nullable=False)
+    student_phone = db.Column(db.String(11))
+    student_whatsapp = db.Column(db.String(11))
+    guardian_phone = db.Column(db.String(11))
+    guardian_whatsapp = db.Column(db.String(11))
+    student_whatsapp_allowed = db.Column(db.Boolean, nullable=False)
+    guardian_whatsapp_allowed = db.Column(db.Boolean, nullable=False)
+
+
 class StudentContact(db.Model):
     """Histórico administrativo de contatos com alunos ou responsáveis."""
     id = db.Column(db.Integer, primary_key=True)
@@ -96,6 +113,12 @@ class StudentContact(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
     student = db.relationship('Student')
     author = db.relationship('User')
+
+class NotificationRead(db.Model):
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), primary_key=True)
+    event_key = db.Column(db.String(160), primary_key=True)
+    read_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.func.now())
+
 
 class Audit(db.Model):
     id = db.Column(db.Integer, primary_key=True)

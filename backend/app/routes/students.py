@@ -72,7 +72,15 @@ def update_student(sid):
         duplicate=Student.query.filter_by(registration=reg).first()
         if duplicate and duplicate.id!=sid:abort(409,description='Matrícula já existe')
         st.registration=reg
-    if 'email' in d:st.email=str(d['email']).strip() or None
+    if 'email' in d:
+        from ..models import ContactDirectory
+        email = str(d['email'] or '').strip() or None
+        if email != st.email:
+            entry = db.session.get(ContactDirectory, sid)
+            if entry and entry.approved_student_email:
+                entry.approved_student_email = None
+                entry.version += 1
+            st.email = email
     if 'school' in d:st.school=str(d['school']).strip()[:180] or None
     audit('student.update',sid);db.session.commit();return jsonify(student_json(st))
 

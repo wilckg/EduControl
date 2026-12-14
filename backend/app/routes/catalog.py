@@ -10,9 +10,7 @@ def courses(): return jsonify([course_json(c) for c in Course.query.order_by(Cou
 def create_course():
     d=request.get_json(silent=True) or {}; name=str(d.get('name','')).strip()
     if not name: abort(400,description='Nome obrigatório')
-    try: hours=float(d.get('hours')); min_a=float(d.get('min_attendance',75))
-    except (TypeError,ValueError): abort(400,description='Carga horária ou frequência inválida')
-    if hours<=0 or not 0<min_a<=100: abort(400,description='Parâmetros fora do intervalo')
+    hours=positive_number(d.get('hours'),label='Carga horária'); min_a=positive_number(d.get('min_attendance',75),label='Frequência mínima',maximum=100)
     c=Course(name=name,hours=hours,min_attendance=min_a); db.session.add(c);audit('course.create',name);db.session.commit()
     return jsonify(course_json(c)),201
 
@@ -23,9 +21,8 @@ def update_course(cid):
     if not c: abort(404,description='Curso não encontrado')
     d=request.get_json(silent=True) or {}
     name=str(d.get('name',c.name)).strip()
-    try: hrs=float(d.get('hours',c.hours)); minimum=float(d.get('min_attendance',c.min_attendance))
-    except (ValueError,TypeError): abort(400,description='Valores inválidos')
-    if not name or hrs<=0 or not 0<minimum<=100: abort(400,description='Dados inválidos')
+    hrs=positive_number(d.get('hours',c.hours),label='Carga horária'); minimum=positive_number(d.get('min_attendance',c.min_attendance),label='Frequência mínima',maximum=100)
+    if not name: abort(400,description='Nome obrigatório')
     c.name=name;c.hours=hrs;c.min_attendance=minimum
     audit('course.update',cid);db.session.commit();return jsonify(course_json(c))
 
@@ -72,9 +69,10 @@ def class_overview(class_id):
 def create_class():
     d=request.get_json(silent=True) or {}; name=str(d.get('name','')).strip(); course=db.session.get(Course,parse_id(d,'course_id'))
     if not name or not course: abort(400,description='Nome e curso válidos obrigatórios')
-    teacher_id=int(d['teacher_id']) if d.get('teacher_id') else None
-    if teacher_id and (not db.session.get(User,teacher_id) or db.session.get(User,teacher_id).role!='professor'):abort(400,description='Professor inválido')
+    teacher_id=optional_foreign_id(d,'teacher_id')
+    if teacher_id and (not db.session.get(User,teacher_id) or db.session.get(User,teacher_id).role!='professor' or not db.session.get(User,teacher_id).active):abort(400,description='Professor inválido')
     c=Class(name=name,course_id=course.id,teacher_id=teacher_id,start_date=as_date(d['start_date']) if d.get('start_date') else None,end_date=as_date(d['end_date']) if d.get('end_date') else None)
+    if c.start_date and c.end_date and c.end_date<c.start_date:abort(400,description='Período inválido')
     db.session.add(c);audit('class.create',name);db.session.commit();return jsonify(class_json(c)),201
 
 @app.patch('/api/classes/<int:cid>')
@@ -92,8 +90,8 @@ def update_class(cid):
         if new_course.id!=c.course_id and (Enrollment.query.filter_by(class_id=cid).first() or Lesson.query.filter_by(class_id=cid).first()):abort(409,description='Não altere o curso de uma turma com histórico')
         c.course_id=new_course.id
     if 'teacher_id' in d:
-        tid=int(d['teacher_id']) if d['teacher_id'] else None
-        if tid and (not db.session.get(User,tid) or db.session.get(User,tid).role!='professor'):abort(400,description='Professor inválido')
+        tid=optional_foreign_id(d,'teacher_id')
+        if tid and (not db.session.get(User,tid) or db.session.get(User,tid).role!='professor' or not db.session.get(User,tid).active):abort(400,description='Professor inválido')
         c.teacher_id=tid
     for key in ('start_date','end_date'):
         if key in d:setattr(c,key,as_date(d[key]) if d[key] else None)

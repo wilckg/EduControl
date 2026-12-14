@@ -22,7 +22,9 @@ def dashboard():
     cls=Class.query
     if current_user().role=='professor':cls=cls.filter_by(teacher_id=current_user().id)
     classes_list=cls.all();ids=[c.id for c in classes_list]
-    enrollments=Enrollment.query.filter(Enrollment.class_id.in_(ids),Enrollment.status=='active').all()
-    stats=[attendance_stats(e) for e in enrollments]
-    return jsonify(classes=len(classes_list),students=len({e.student_id for e in enrollments}),average_attendance=round(sum(s['attendance_percent'] for s in stats)/len(stats),1) if stats else 100,alerts=sum(s['severity']!='ok' for s in stats))
+    from ..services.academic_monitoring import active_frequencies
+    active = list(active_frequencies(ids))
+    enrollments = [e for e, _ in active]
+    stats = [s for _, s in active if s['recorded_hours']]
+    return jsonify(classes=len(classes_list),students=len({e.student_id for e in enrollments}),average_attendance=round(sum(s['attendance_percent'] for s in stats)/len(stats),1) if stats else None,alerts=sum(s['severity']!='ok' for s in stats))
 

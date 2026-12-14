@@ -1,0 +1,39 @@
+.monitor-groups summary {cursor:pointer;font-weight:600;color:#21496f}
+.monitor-groups .field {max-width:360px}
+.monitor-groups meter {accent-color:#2872b7;max-width:6rem}
+.monitor-summary,.monitor-filters {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin:16px 0;
+  align-items:stretch;
+}
+.monitor-summary button {
+  border:1px solid #dbe4ee;
+  border-top:3px solid #3274ba;
+  border-radius:12px;
+  padding:14px;
+  color:#213c57;
+  background:white;
+  text-align:left;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.monitor-summary strong {display:block;font-size:24px;margin-bottom:4px}
+.monitor-summary button:hover,.monitor-summary button[aria-pressed=true] {
+  background:#edf6ff;
+  box-shadow:0 0 0 2px #286ab4;
+}
+.monitor-summary .late,.monitor-summary .exceeded {border-top-color:#c13241}
+.monitor-summary .critical,.monitor-summary .today {border-top-color:#de7321}
+.monitor-summary .warning {border-top-color:#dfae23}
+.monitor-filters {align-items:end}
+.monitor-filters .field {margin:0;min-width:0}
+.monitor-links {display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:155px}
+.monitor-badge {display:inline-block;padding:4px 8px;border-radius:8px;background:#edf2f7;color:#40566b;font-size:12px;font-weight:600}
+.monitor-badge.exceeded,.monitor-badge.late {background:#ffe8e9;color:#9e192e}
+.monitor-badge.critical,.monitor-badge.today {background:#ffead8;color:#913900}
+.monitor-badge.warning {background:#fff3c1;color:#735100}
+.monitor-badge.ok {background:#ddf7eb;color:#116644}
+.monitor-badge.future {background:#e1effe;color:#164d95}

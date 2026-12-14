@@ -5,6 +5,9 @@ from ..core import *
 @app.errorhandler(401)
 @app.errorhandler(403)
 @app.errorhandler(404)
+@app.errorhandler(409)
+@app.errorhandler(413)
+@app.errorhandler(415)
 def http_error(err): return jsonify(error=err.description),err.code
 
 @app.before_request
@@ -12,6 +15,27 @@ def csrf_guard():
     if request.method in ('POST','PUT','PATCH','DELETE') and request.path != '/api/auth/login':
         if not session.get('csrf') or not secrets.compare_digest(request.headers.get('X-CSRF-Token',''),session['csrf']):
             return jsonify(error='Token CSRF ausente ou inválido'),403
+
+
+@app.before_request
+def validate_api_json():
+    """Garante um objeto JSON em endpoints de escrita que usam JSON.
+
+    Upload de fotos e endpoints de importação têm payloads multipart e são preservados.
+    """
+    if request.method not in ('POST', 'PUT', 'PATCH'):
+        return None
+    if not request.path.startswith('/api/') or request.path.endswith('/photo'):
+        return None
+    if request.path.startswith('/api/imports/') or request.path.startswith('/api/exports/'):
+        return None
+    if request.path == '/api/auth/logout':
+        return None
+    if request.is_json:
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(error='O corpo da requisição deve ser um objeto JSON'), 400
+    return None
 
 @app.post('/api/auth/login')
 def login():
@@ -41,7 +65,7 @@ def create_user():
     d=request.get_json(silent=True) or {}
     name=str(d.get('name','')).strip(); email=str(d.get('email','')).strip().lower()
     password=str(d.get('password','')); role=str(d.get('role',''))
-    if not name or '@' not in email or len(password)<8 or role not in ('admin','coordenador','professor','secretaria'):
+    if not name or '@' not in email or len(password)<8 or role not in ROLES:
         abort(400,description='Informe nome, e-mail, perfil válido e senha com 8 caracteres ou mais')
     if User.query.filter_by(email=email).first():abort(409,description='E-mail já cadastrado')
     u=User(name=name,email=email,password_hash=generate_password_hash(password),role=role,active=True)
@@ -64,7 +88,7 @@ def update_user(uid):
         if other and other.id!=u.id:abort(409,description='E-mail já utilizado')
         u.email=email
     if 'role' in d:
-        if d['role'] not in ('admin','coordenador','professor','secretaria'):abort(400,description='Perfil inválido')
+        if d['role'] not in ROLES:abort(400,description='Perfil inválido')
         if u.id==current_user().id and d['role']!='admin':abort(400,description='Você não pode retirar seu próprio perfil de administrador')
         u.role=d['role']
     if 'active' in d:

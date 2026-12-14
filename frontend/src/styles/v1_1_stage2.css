@@ -1,0 +1,13 @@
+/* v1.1 etapa 2 — elementos visuais comuns; não altera a identidade institucional. */
+.ec-page-heading{align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ec-page-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.ec-required{color:#b34a31;font-weight:700}
+.ec-field-hint{font-size:11px;line-height:1.5;color:#637792;font-weight:400}
+.ec-feedback{display:flex;align-items:flex-start;gap:11px;border:1px solid;border-radius:11px;padding:12px 14px;margin:12px 0 18px;font-size:13px;line-height:1.5;box-shadow:0 5px 16px rgba(15,40,82,.04)}
+.ec-feedback>svg{flex:none;margin-top:1px}
+.ec-feedback>span{flex:1;overflow-wrap:anywhere}
+.ec-feedback button{display:grid;place-items:center;background:transparent;border:0;border-radius:6px;padding:3px;color:inherit}
+.ec-feedback button:hover{background:rgba(0,0,0,.06)}
+.ec-feedback-error{background:#fff4f1;border-color:#f1c7bb;color:#873a30}
+.ec-feedback-success{background:#f1faf4;border-color:#bfdfc9;color:#216448}
+@media(max-width:720px){.ec-page-actions{width:100%;justify-content:flex-start}}
